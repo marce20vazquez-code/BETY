@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>¡Feliz Cumpleaños Bety!</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 99%, #fad0c4 100%);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      overflow: hidden;
+      padding: 20px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.92);
+      padding: 40px 30px;
+      border-radius: 25px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+      text-align: center;
+      max-width: 450px;
+      width: 100%;
+      position: relative;
+      z-index: 10;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .cake {
+      font-size: 65px;
+      margin-bottom: 10px;
+      display: inline-block;
+      animation: bounce 1.5s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+
+    h1 {
+      color: #ff4d6d;
+      font-size: 2.2rem;
+      margin-bottom: 5px;
+    }
+
+    .name {
+      font-size: 3rem;
+      font-weight: bold;
+      background: linear-gradient(45deg, #ff4d6d, #ff9e00);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 20px;
+      letter-spacing: 3px;
+    }
+
+    p {
+      color: #555;
+      font-size: 1.1rem;
+      line-height: 1.6;
+      margin-bottom: 25px;
+    }
+
+    button {
+      background: linear-gradient(45deg, #ff4d6d, #ff758f);
+      color: white;
+      border: none;
+      padding: 14px 28px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 20px rgba(255, 77, 109, 0.6);
+    }
+
+    button:active {
+      transform: scale(0.95);
+    }
+
+    .confetti {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      top: -10px;
+      z-index: 1;
+      animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(105vh) rotate(720deg);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <div class="cake">🎂</div>
+    <h1>¡Feliz Cumpleaños!</h1>
+    <div class="name">BETY</div>
+    <p>
+      Que este nuevo año de vida esté lleno de salud, alegría, 
+      muchas risas y momentos inolvidables. ¡Disfruta mucho tu día!
+    </p>
+    <button onclick="lanzarConfeti()">🎉 ¡Celebrar!</button>
+  </div>
+
+  <script>
+    function lanzarConfeti() {
+      const colores = ['#ff4d6d', '#ff9e00', '#ffd60a', '#00bbf9', '#00f5d4', '#9b5de5'];
+      
+      for (let i = 0; i < 60; i++) {
+        const confeti = document.createElement('div');
+        confeti.classList.add('confetti');
+        
+        confeti.style.left = Math.random() * 100 + 'vw';
+        confeti.style.backgroundColor = colores[Math.floor(Math.random() * colores.length)];
+        confeti.style.width = (Math.random() * 8 + 6) + 'px';
+        confeti.style.height = (Math.random() * 8 + 6) + 'px';
+        confeti.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+        confeti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+        
+        document.body.appendChild(confeti);
+
+        setTimeout(() => {
+          confeti.remove();
+        }, 4000);
+      }
+    }
+
+    // Lanza confeti automáticamente al abrir la página
+    window.onload = lanzarConfeti;
+  </script>
+
+</body>
+</html>
