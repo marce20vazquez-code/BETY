@@ -89,6 +89,14 @@
       line-height: 1.5;
     }
 
+    .countdown {
+      margin-top: 14px;
+      font-size: clamp(1.5rem, 5vw, 2.2rem);
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--gold);
+    }
+
     .lock-row {
       display: flex;
       gap: 10px;
@@ -309,6 +317,7 @@
     <p class="sub">
       Esta sorpresa solo está disponible las <strong>24 horas del 20/12/2026</strong> (hora de la Ciudad de México).
     </p>
+    <div id="countdownClock" class="countdown">00:00:00</div>
     <p id="cdmxClock" class="sub"></p>
   </section>
 
@@ -392,6 +401,7 @@
     const lockScreen = document.getElementById('lockScreen');
     const mainScreen = document.getElementById('mainScreen');
     const cdmxClock = document.getElementById('cdmxClock');
+    const countdownClock = document.getElementById('countdownClock');
 
     function getCdmxParts(date = new Date()) {
       const formatter = new Intl.DateTimeFormat('en-CA', {
@@ -411,14 +421,33 @@
       return map;
     }
 
+    function getCdmxTargetMs() {
+      // 20/12/2026 00:00:00 CST (UTC-6)
+      return Date.UTC(2026, 11, 20, 6, 0, 0);
+    }
+
+    function formatCountdown(ms) {
+      const totalSec = Math.max(0, Math.floor(ms / 1000));
+      const h = String(Math.floor(totalSec / 3600)).padStart(2, '0');
+      const m = String(Math.floor((totalSec % 3600) / 60)).padStart(2, '0');
+      const s = String(totalSec % 60).padStart(2, '0');
+      return `${h}:${m}:${s}`;
+    }
+
     function isAllowedCdmxWindow() {
       const p = getCdmxParts();
       return p.year === '2026' && p.month === '12' && p.day === '20';
     }
 
     function syncScheduleGate() {
-      const p = getCdmxParts();
+      const now = new Date();
+      const p = getCdmxParts(now);
       const allowed = isAllowedCdmxWindow();
+      const remaining = getCdmxTargetMs() - now.getTime();
+
+      countdownClock.textContent = remaining > 0
+        ? `Faltan ${formatCountdown(remaining)}`
+        : 'El día 20/12/2026 ya terminó';
       cdmxClock.textContent = `Hora actual CDMX: ${p.day}/${p.month}/${p.year} ${p.hour}:${p.minute}:${p.second}`;
 
       if (!allowed) {
