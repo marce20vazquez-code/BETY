@@ -3,77 +3,90 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Para BETY — Feliz Cumpleaños</title>
+  <title>BETY — Edición Especial</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0b0314;
-      --card: rgba(255, 255, 255, 0.06);
+      --bg: #090312;
+      --panel: rgba(255, 255, 255, 0.06);
       --border: rgba(255, 255, 255, 0.14);
-      --accent: #ff4d6d;
-      --accent-2: #ffb703;
+      --pink: #ff4d6d;
+      --gold: #ffb703;
       --text: #fff7fa;
-      --muted: #d8c6d4;
+      --muted: #d5c2d1;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       min-height: 100vh;
-      background: radial-gradient(circle at top, #2a093d 0%, var(--bg) 65%);
+      background: radial-gradient(circle at 50% 0%, #2a083d 0%, var(--bg) 70%);
       color: var(--text);
       font-family: 'Montserrat', sans-serif;
       display: flex;
-      align-items: center;
       justify-content: center;
-      padding: 20px;
+      align-items: center;
+      padding: 24px 16px;
       overflow-x: hidden;
     }
 
-    .screen {
+    #fireworks {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 2;
       width: 100%;
-      max-width: 560px;
-      background: var(--card);
+      max-width: 700px;
+      background: var(--panel);
       border: 1px solid var(--border);
       backdrop-filter: blur(14px);
       border-radius: 28px;
       padding: 32px 24px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
-      text-align: center;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
     }
 
     .hidden { display: none; }
 
-    /* Pantalla de revelación */
-    .badge {
+    .top {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .tag {
       display: inline-block;
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       letter-spacing: 2px;
       text-transform: uppercase;
-      color: var(--accent-2);
+      color: var(--gold);
       border: 1px solid rgba(255, 183, 3, 0.35);
       padding: 6px 14px;
       border-radius: 999px;
-      margin-bottom: 16px;
+      margin-bottom: 12px;
     }
 
     h1 {
       font-family: 'Caveat', cursive;
-      font-size: clamp(2.6rem, 7vw, 3.8rem);
-      line-height: 1;
-      margin-bottom: 10px;
-      background: linear-gradient(90deg, #ff758f, #ffb703);
+      font-size: clamp(3rem, 9vw, 4.6rem);
+      line-height: 0.95;
+      background: linear-gradient(90deg, #ff758f, var(--gold));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
-    .subtitle {
+    .sub {
       color: var(--muted);
-      font-size: 0.95rem;
+      font-size: 0.92rem;
+      margin-top: 8px;
       line-height: 1.5;
-      margin-bottom: 22px;
     }
 
     .lock-row {
@@ -81,7 +94,7 @@
       gap: 10px;
       justify-content: center;
       flex-wrap: wrap;
-      margin-bottom: 12px;
+      margin: 18px 0 10px;
     }
 
     input {
@@ -96,43 +109,36 @@
       outline: none;
     }
 
-    button {
-      background: linear-gradient(135deg, var(--accent), #ff758f);
-      color: #fff;
-      border: none;
-      padding: 12px 20px;
-      border-radius: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.15s ease, opacity 0.15s ease;
-    }
-
-    button.secondary {
-      background: rgba(255, 255, 255, 0.1);
+    .card {
+      background: rgba(255, 255, 255, 0.04);
       border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 18px;
     }
 
-    button:hover { transform: translateY(-2px); }
+    .card-title {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
 
-    .hint {
-      font-size: 0.82rem;
-      color: var(--muted);
-      min-height: 20px;
+    .letter {
+      font-family: 'Caveat', cursive;
+      font-size: 1.85rem;
+      line-height: 1.35;
+      min-height: 120px;
+      color: #fff;
     }
 
     /* Pastel interactivo */
-    .cake-box {
-      margin: 18px auto 22px;
-      padding: 20px;
-      border-radius: 22px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border);
-    }
-
     .candles {
       display: flex;
       justify-content: center;
       gap: 18px;
+      margin-top: 22px;
       margin-bottom: 6px;
     }
 
@@ -173,32 +179,60 @@
       box-shadow: inset 0 10px 0 rgba(255, 255, 255, 0.35);
     }
 
-    .actions {
-      display: flex;
-      gap: 10px;
-      justify-content: center;
-      flex-wrap: wrap;
-      margin-top: 14px;
+    .capsules {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
     }
 
-    /* Polaroid */
+    .capsule {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px dashed rgba(255, 183, 3, 0.5);
+      border-radius: 16px;
+      padding: 16px 12px;
+      color: var(--text);
+      cursor: pointer;
+      font-size: 0.88rem;
+      min-height: 105px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      transition: transform 0.2s ease, background 0.2s ease, border-style 0.2s ease;
+    }
+
+    .capsule:hover { transform: translateY(-3px); }
+
+    .capsule.open {
+      background: rgba(255, 77, 109, 0.16);
+      border-style: solid;
+      border-color: rgba(255, 117, 143, 0.65);
+    }
+
+    /* Polaroid sin fotos externas */
     .polaroid {
-      margin: 22px auto 0;
+      margin: 0 auto 14px;
       background: #fff;
       color: #1f1624;
-      padding: 12px 12px 22px;
+      padding: 14px 14px 22px;
       border-radius: 12px;
       max-width: 340px;
       box-shadow: 0 18px 36px rgba(0, 0, 0, 0.45);
+      text-align: center;
     }
 
-    .polaroid img {
+    .polaroid-frame {
       width: 100%;
       aspect-ratio: 4 / 3;
-      object-fit: cover;
       border-radius: 8px;
-      background: #2b1936;
-      display: block;
+      background: radial-gradient(circle at 30% 25%, #ff758f, #2a083d 70%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff7fa;
+      font-family: 'Caveat', cursive;
+      font-size: 3rem;
+      letter-spacing: 3px;
     }
 
     .polaroid .caption {
@@ -210,6 +244,44 @@
     .polaroid .date {
       font-size: 0.78rem;
       color: #6b5b73;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 14px;
+    }
+
+    button {
+      border: none;
+      border-radius: 14px;
+      padding: 12px 18px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      color: #fff;
+      background: linear-gradient(135deg, var(--pink), #ff758f);
+      transition: transform 0.15s ease;
+    }
+
+    button.ghost {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid var(--border);
+    }
+
+    button:hover { transform: translateY(-2px); }
+
+    .stats {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 10px;
     }
 
     .confetti {
@@ -228,80 +300,132 @@
   </style>
 </head>
 <body>
+  <canvas id="fireworks"></canvas>
 
-  <!-- 1. Revelación -->
-  <section id="lockScreen" class="screen">
-    <div class="badge">Edición Especial</div>
+  <!-- Revelación -->
+  <section id="lockScreen" class="wrap top">
+    <div class="tag">Edición Especial</div>
     <h1>Para BETY</h1>
-    <p class="subtitle">Escribe la palabra clave para abrir la sorpresa (pista: su nombre en mayúsculas).</p>
+    <p class="sub">Escribe la palabra clave para abrir la sorpresa (pista: su nombre en mayúsculas).</p>
     <div class="lock-row">
       <input id="passInput" type="text" placeholder="Ej. BETY" autocomplete="off">
       <button id="unlockBtn">Abrir</button>
     </div>
-    <div id="hintText" class="hint"></div>
+    <div id="hintText" class="sub"></div>
   </section>
 
-  <!-- 2. Experiencia principal -->
-  <main id="mainScreen" class="screen hidden">
-    <div class="badge">¡Feliz Cumpleaños!</div>
-    <h1>BETY</h1>
-    <p class="subtitle">Toca las velas o activa el micrófono y sopla para pedir un deseo.</p>
+  <!-- Experiencia completa -->
+  <main id="mainScreen" class="wrap hidden">
+    <header class="top">
+      <div class="tag">Feliz Cumpleaños</div>
+      <h1>BETY</h1>
+      <p class="sub">Toca en cualquier parte para lanzar fuegos artificiales. Sin fotos ni música.</p>
+    </header>
 
-    <div class="cake-box">
+    <section class="card">
+      <div class="card-title">Carta en vivo</div>
+      <div id="letterText" class="letter"></div>
+      <div class="controls">
+        <button id="replayLetterBtn" class="ghost">Repetir carta</button>
+        <button id="skipLetterBtn" class="ghost">Mostrar todo</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-title">Pastel interactivo</div>
       <div class="candles" id="candles">
         <div class="candle" title="Apagar vela"><div class="flame"></div></div>
         <div class="candle" title="Apagar vela"><div class="flame"></div></div>
         <div class="candle" title="Apagar vela"><div class="flame"></div></div>
       </div>
       <div class="cake-base"></div>
-      <div class="actions">
-        <button id="micBtn" class="secondary">🎙️ Soplar velas</button>
-        <button id="resetCandlesBtn" class="secondary">🕯️ Encender</button>
-        <button id="downloadBtn">📥 Descargar postal</button>
+      <div class="controls">
+        <button id="micBtn" class="ghost">🎙️ Soplar velas</button>
+        <button id="resetCandlesBtn" class="ghost">🕯️ Encender</button>
+        <button id="confettiBtn" class="ghost">🎉 Confeti</button>
       </div>
-      <div id="wishStatus" class="hint" style="margin-top:10px;"></div>
-    </div>
+      <div id="wishStatus" class="sub"></div>
+    </section>
 
-    <!-- Carrusel Polaroid (reemplaza las URLs por tus fotos reales en el repo) -->
-    <div class="polaroid">
-      <img id="photoImg" src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=900&q=80" alt="Recuerdo de Bety">
-      <div id="photoCaption" class="caption">Que nunca te falten motivos para sonreír</div>
-      <div id="photoDate" class="date">Recuerdo 1 de 3</div>
-    </div>
-    <div class="actions">
-      <button id="prevBtn" class="secondary">← Anterior</button>
-      <button id="nextBtn" class="secondary">Siguiente →</button>
+    <section class="card">
+      <div class="card-title">Cápsulas de deseos</div>
+      <div class="capsules" id="capsules"></div>
+      <div class="stats">
+        <span id="openedCount">Cápsulas abiertas: 0 / 4</span>
+        <span id="sessionTimer">Tiempo en la página: 00:00</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-title">Tarjetas de dedicatoria</div>
+      <div class="polaroid">
+        <div id="polaroidBadge" class="polaroid-frame">BETY</div>
+        <div id="photoCaption" class="caption">Que nunca te falten motivos para sonreír</div>
+        <div id="photoDate" class="date">Tarjeta 1 de 3</div>
+      </div>
+      <div class="controls">
+        <button id="prevBtn" class="ghost">← Anterior</button>
+        <button id="nextBtn" class="ghost">Siguiente →</button>
+      </div>
+    </section>
+
+    <div class="controls">
+      <button id="burstBtn">🎆 Salva de fuegos</button>
+      <button id="passBtn">🎟️ Descargar Pase VIP</button>
+      <button id="postalBtn" class="ghost">📥 Descargar postal</button>
     </div>
   </main>
 
   <script>
-    const memories = [
-      {
-        src: 'https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=900&q=80',
-        caption: 'Que nunca te falten motivos para sonreír',
-        date: 'Recuerdo 1 de 3'
-      },
-      {
-        src: 'https://images.unsplash.com/photo-1464349153735-7db50ed83c84?auto=format&fit=crop&w=900&q=80',
-        caption: 'Un año nuevo lleno de metas cumplidas',
-        date: 'Recuerdo 2 de 3'
-      },
-      {
-        src: 'https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=900&q=80',
-        caption: 'Hoy se celebra a BETY en grande',
-        date: 'Recuerdo 3 de 3'
+    /* Fuegos artificiales en canvas */
+    const canvas = document.getElementById('fireworks');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    const palette = ['#ff4d6d', '#ffb703', '#fb8500', '#8ecae6', '#c77dff', '#ffffff'];
+
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    function spawnBurst(x, y, count = 48) {
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
+        const speed = Math.random() * 5 + 1.8;
+        particles.push({
+          x, y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          alpha: 1,
+          decay: Math.random() * 0.018 + 0.012,
+          color: palette[Math.floor(Math.random() * palette.length)],
+          size: Math.random() * 2.6 + 1.4
+        });
       }
-    ];
+    }
 
-    let currentIndex = 0;
-    let wishCelebrated = false;
-
-    const lockScreen = document.getElementById('lockScreen');
-    const mainScreen = document.getElementById('mainScreen');
-    const passInput = document.getElementById('passInput');
-    const hintText = document.getElementById('hintText');
-    const wishStatus = document.getElementById('wishStatus');
-    const candles = [...document.querySelectorAll('.candle')];
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles = particles.filter(p => p.alpha > 0.02);
+      for (const p of particles) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.07;
+        p.vx *= 0.985;
+        p.alpha -= p.decay;
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, p.alpha);
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+      requestAnimationFrame(animate);
+    }
+    animate();
 
     function launchConfetti(count = 70) {
       const colors = ['#ff4d6d', '#ffb703', '#fb8500', '#8ecae6', '#c77dff', '#ffffff'];
@@ -317,43 +441,79 @@
       }
     }
 
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('button, .capsule, .candle, input')) {
+        spawnBurst(e.clientX, e.clientY, 42);
+      }
+    });
+
+    /* Revelación */
+    const lockScreen = document.getElementById('lockScreen');
+    const mainScreen = document.getElementById('mainScreen');
+    const passInput = document.getElementById('passInput');
+    const hintText = document.getElementById('hintText');
+
     function unlock() {
       const val = passInput.value.trim().toUpperCase();
       if (val === 'BETY' || val === '') {
         lockScreen.classList.add('hidden');
         mainScreen.classList.remove('hidden');
-        launchConfetti(80);
+        launchConfetti(70);
+        typeMessage(false);
       } else {
         hintText.textContent = 'Casi… prueba escribiendo BETY.';
       }
     }
-
     document.getElementById('unlockBtn').addEventListener('click', unlock);
     passInput.addEventListener('keydown', (e) => e.key === 'Enter' && unlock());
 
+    /* Carta con máquina de escribir */
+    const message =
+      'Bety, que este nuevo año te encuentre con calma, ideas claras, ' +
+      'risas que se queden y la certeza de que lo mejor aún está por llegar.';
+    const letterEl = document.getElementById('letterText');
+    let typeTimer = null;
+
+    function typeMessage(instant = false) {
+      clearInterval(typeTimer);
+      if (instant) {
+        letterEl.textContent = message;
+        return;
+      }
+      letterEl.textContent = '';
+      let i = 0;
+      typeTimer = setInterval(() => {
+        letterEl.textContent += message[i];
+        i++;
+        if (i >= message.length) clearInterval(typeTimer);
+      }, 36);
+    }
+    document.getElementById('replayLetterBtn').addEventListener('click', () => typeMessage(false));
+    document.getElementById('skipLetterBtn').addEventListener('click', () => typeMessage(true));
+
+    /* Pastel interactivo */
+    const candles = [...document.querySelectorAll('.candle')];
+    const wishStatus = document.getElementById('wishStatus');
+    let wishCelebrated = false;
+
     function checkCandles() {
-      const allOff = candles.every(c => c.classList.contains('off'));
-      if (allOff && !wishCelebrated) {
+      if (candles.every(c => c.classList.contains('off')) && !wishCelebrated) {
         wishCelebrated = true;
         wishStatus.textContent = '✨ ¡Deseo pedido! Felicidades, BETY.';
-        launchConfetti(110);
+        launchConfetti(90);
       }
     }
-
-    candles.forEach(candle => {
-      candle.addEventListener('click', () => {
-        candle.classList.toggle('off');
-        checkCandles();
-      });
-    });
-
+    candles.forEach(c => c.addEventListener('click', () => {
+      c.classList.toggle('off');
+      checkCandles();
+    }));
     document.getElementById('resetCandlesBtn').addEventListener('click', () => {
       wishCelebrated = false;
       candles.forEach(c => c.classList.remove('off'));
       wishStatus.textContent = 'Velas encendidas de nuevo.';
     });
+    document.getElementById('confettiBtn').addEventListener('click', () => launchConfetti(70));
 
-    // Soplar velas con micrófono (requiere HTTPS o localhost)
     document.getElementById('micBtn').addEventListener('click', async () => {
       if (!navigator.mediaDevices?.getUserMedia) {
         wishStatus.textContent = 'Tu navegador no soporta micrófono aquí; toca las velas.';
@@ -361,9 +521,9 @@
       }
       try {
         const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-        const ctx = new AudioContext();
-        const src = ctx.createMediaStreamSource(stream);
-        const analyser = ctx.createAnalyser();
+        const ctxAudio = new AudioContext();
+        const src = ctxAudio.createMediaStreamSource(stream);
+        const analyser = ctxAudio.createAnalyser();
         src.connect(analyser);
         const data = new Uint8Array(analyser.frequencyBinCount);
         wishStatus.textContent = 'Sopla cerca del micrófono…';
@@ -375,7 +535,7 @@
             candles.forEach(c => c.classList.add('off'));
             checkCandles();
             stream.getTracks().forEach(t => t.stop());
-            ctx.close();
+            ctxAudio.close();
             return;
           }
           if (!wishCelebrated) requestAnimationFrame(checkVolume);
@@ -386,29 +546,123 @@
       }
     });
 
-    function renderMemory() {
-      const m = memories[currentIndex];
-      document.getElementById('photoImg').src = m.src;
-      document.getElementById('photoCaption').textContent = m.caption;
-      document.getElementById('photoDate').textContent = m.date;
+    /* Cápsulas de deseos */
+    const wishes = [
+      'Decreto: un año con cero prisas innecesarias.',
+      'Brindis: por cada plan que sí se cumple.',
+      'Recordatorio: tu energía también merece descanso.',
+      'Deseo extra: una noticia increíble antes de lo esperado.'
+    ];
+    const capsulesWrap = document.getElementById('capsules');
+    const openedCountEl = document.getElementById('openedCount');
+    const openedSet = new Set();
+
+    wishes.forEach((text, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'capsule';
+      btn.textContent = `Cápsula #${idx + 1}\nToca para abrir`;
+      btn.addEventListener('click', (e) => {
+        btn.classList.add('open');
+        btn.textContent = text;
+        openedSet.add(idx);
+        openedCountEl.textContent = `Cápsulas abiertas: ${openedSet.size} / ${wishes.length}`;
+        spawnBurst(e.clientX, e.clientY, 28);
+      });
+      capsulesWrap.appendChild(btn);
+    });
+
+    /* Tarjetas tipo Polaroid sin fotos */
+    const cards = [
+      { badge: 'BETY', caption: 'Que nunca te falten motivos para sonreír', date: 'Tarjeta 1 de 3' },
+      { badge: '★ 2026', caption: 'Un año nuevo lleno de metas cumplidas', date: 'Tarjeta 2 de 3' },
+      { badge: 'VIP', caption: 'Hoy se celebra a BETY en grande', date: 'Tarjeta 3 de 3' }
+    ];
+    let cardIdx = 0;
+
+    function renderCard() {
+      const c = cards[cardIdx];
+      document.getElementById('polaroidBadge').textContent = c.badge;
+      document.getElementById('photoCaption').textContent = c.caption;
+      document.getElementById('photoDate').textContent = c.date;
     }
-
     document.getElementById('prevBtn').addEventListener('click', () => {
-      currentIndex = (currentIndex - 1 + memories.length) % memories.length;
-      renderMemory();
+      cardIdx = (cardIdx - 1 + cards.length) % cards.length;
+      renderCard();
     });
-
     document.getElementById('nextBtn').addEventListener('click', () => {
-      currentIndex = (currentIndex + 1) % memories.length;
-      renderMemory();
+      cardIdx = (cardIdx + 1) % cards.length;
+      renderCard();
     });
 
-    // Generar y descargar postal PNG para WhatsApp
-    document.getElementById('downloadBtn').addEventListener('click', () => {
-      const canvas = document.createElement('canvas');
-      canvas.width = 1080;
-      canvas.height = 1080;
-      const g = canvas.getContext('2d');
+    /* Contador de sesión */
+    const startTime = Date.now();
+    const timerEl = document.getElementById('sessionTimer');
+    setInterval(() => {
+      const sec = Math.floor((Date.now() - startTime) / 1000);
+      const mm = String(Math.floor(sec / 60)).padStart(2, '0');
+      const ss = String(sec % 60).padStart(2, '0');
+      timerEl.textContent = `Tiempo en la página: ${mm}:${ss}`;
+    }, 1000);
+
+    /* Salva de fuegos */
+    document.getElementById('burstBtn').addEventListener('click', () => {
+      const w = canvas.width;
+      const h = canvas.height;
+      spawnBurst(w * 0.25, h * 0.32, 55);
+      setTimeout(() => spawnBurst(w * 0.75, h * 0.28, 55), 180);
+      setTimeout(() => spawnBurst(w * 0.5, h * 0.42, 70), 360);
+    });
+
+    /* Descargar Pase VIP PNG */
+    document.getElementById('passBtn').addEventListener('click', () => {
+      const c = document.createElement('canvas');
+      c.width = 1200;
+      c.height = 630;
+      const g = c.getContext('2d');
+
+      const bg = g.createLinearGradient(0, 0, 1200, 630);
+      bg.addColorStop(0, '#1e062c');
+      bg.addColorStop(1, '#090312');
+      g.fillStyle = bg;
+      g.fillRect(0, 0, 1200, 630);
+
+      g.strokeStyle = '#ffb703';
+      g.lineWidth = 6;
+      g.strokeRect(36, 36, 1128, 558);
+
+      const folio = 'BETY-' + Math.floor(100000 + Math.random() * 900000);
+      g.fillStyle = '#ffb703';
+      g.font = '700 28px Montserrat, sans-serif';
+      g.fillText('PASE VIP DE CUMPLEAÑOS', 84, 120);
+      g.textAlign = 'right';
+      g.fillText(folio, 1116, 120);
+
+      g.textAlign = 'left';
+      g.fillStyle = '#ff758f';
+      g.font = '700 150px Caveat, cursive';
+      g.fillText('BETY', 84, 310);
+
+      g.fillStyle = '#fff7fa';
+      g.font = '500 34px Montserrat, sans-serif';
+      g.fillText('Válido para un año de buenos momentos, brindis y logros.', 84, 430);
+
+      g.fillStyle = '#d5c2d1';
+      g.font = '400 24px Montserrat, sans-serif';
+      g.fillText('Emitido el ' + new Date().toLocaleDateString('es-MX'), 84, 515);
+
+      const a = document.createElement('a');
+      a.download = 'pase-vip-bety.png';
+      a.href = c.toDataURL('image/png');
+      a.click();
+    });
+
+    /* Descargar postal PNG */
+    document.getElementById('postalBtn').addEventListener('click', () => {
+      const c = document.createElement('canvas');
+      c.width = 1080;
+      c.height = 1080;
+      const g = c.getContext('2d');
 
       const grad = g.createLinearGradient(0, 0, 1080, 1080);
       grad.addColorStop(0, '#2a093d');
@@ -431,7 +685,7 @@
 
       const link = document.createElement('a');
       link.download = 'postal-bety.png';
-      link.href = canvas.toDataURL('image/png');
+      link.href = c.toDataURL('image/png');
       link.click();
     });
   </script>
