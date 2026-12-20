@@ -302,12 +302,12 @@
 <body>
   <canvas id="fireworks"></canvas>
 
-  <!-- Bloqueo por horario CDMX -->
+  <!-- Bloqueo por horario CDMX (solo 20/12/2026, 24 horas) -->
   <section id="scheduleScreen" class="wrap top hidden">
     <div class="tag">Acceso Programado</div>
     <h1>BETY</h1>
     <p class="sub">
-      Esta sorpresa solo está disponible el <strong>20/12/2026</strong> de <strong>12:00 AM a 11:59 PM</strong> (hora de la Ciudad de México).
+      Esta sorpresa solo está disponible las <strong>24 horas del 20/12/2026</strong> (hora de la Ciudad de México).
     </p>
     <p id="cdmxClock" class="sub"></p>
   </section>
@@ -387,7 +387,7 @@
   </main>
 
   <script>
-    /* Ventana válida en CDMX: 20/12/2026 00:00:00 a 23:59:59 */
+    /* Ventana válida en CDMX: 24 horas del 20/12/2026 (00:00:00 a 24:00 / fin del día) */
     const scheduleScreen = document.getElementById('scheduleScreen');
     const lockScreen = document.getElementById('lockScreen');
     const mainScreen = document.getElementById('mainScreen');
