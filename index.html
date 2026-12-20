@@ -302,8 +302,18 @@
 <body>
   <canvas id="fireworks"></canvas>
 
+  <!-- Bloqueo por horario CDMX -->
+  <section id="scheduleScreen" class="wrap top hidden">
+    <div class="tag">Acceso Programado</div>
+    <h1>BETY</h1>
+    <p class="sub">
+      Esta sorpresa solo está disponible el <strong>20/12/2026</strong> de <strong>12:00 AM a 11:59 PM</strong> (hora de la Ciudad de México).
+    </p>
+    <p id="cdmxClock" class="sub"></p>
+  </section>
+
   <!-- Revelación -->
-  <section id="lockScreen" class="wrap top">
+  <section id="lockScreen" class="wrap top hidden">
     <div class="tag">Edición Especial</div>
     <h1>Para BETY</h1>
     <p class="sub">Escribe la palabra clave para abrir la sorpresa (pista: su nombre en mayúsculas).</p>
@@ -377,6 +387,53 @@
   </main>
 
   <script>
+    /* Ventana válida en CDMX: 20/12/2026 00:00:00 a 23:59:59 */
+    const scheduleScreen = document.getElementById('scheduleScreen');
+    const lockScreen = document.getElementById('lockScreen');
+    const mainScreen = document.getElementById('mainScreen');
+    const cdmxClock = document.getElementById('cdmxClock');
+
+    function getCdmxParts(date = new Date()) {
+      const formatter = new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'America/Mexico_City',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: false
+      });
+      const map = {};
+      for (const part of formatter.formatToParts(date)) {
+        if (part.type !== 'literal') map[part.type] = part.value;
+      }
+      return map;
+    }
+
+    function isAllowedCdmxWindow() {
+      const p = getCdmxParts();
+      return p.year === '2026' && p.month === '12' && p.day === '20';
+    }
+
+    function syncScheduleGate() {
+      const p = getCdmxParts();
+      const allowed = isAllowedCdmxWindow();
+      cdmxClock.textContent = `Hora actual CDMX: ${p.day}/${p.month}/${p.year} ${p.hour}:${p.minute}:${p.second}`;
+
+      if (!allowed) {
+        scheduleScreen.classList.remove('hidden');
+        lockScreen.classList.add('hidden');
+        mainScreen.classList.add('hidden');
+      } else if (mainScreen.classList.contains('hidden')) {
+        scheduleScreen.classList.add('hidden');
+        lockScreen.classList.remove('hidden');
+      }
+    }
+
+    syncScheduleGate();
+    setInterval(syncScheduleGate, 1000);
+
     /* Fuegos artificiales en canvas */
     const canvas = document.getElementById('fireworks');
     const ctx = canvas.getContext('2d');
@@ -442,18 +499,21 @@
     }
 
     document.addEventListener('click', (e) => {
+      if (!isAllowedCdmxWindow()) return;
       if (!e.target.closest('button, .capsule, .candle, input')) {
         spawnBurst(e.clientX, e.clientY, 42);
       }
     });
 
     /* Revelación */
-    const lockScreen = document.getElementById('lockScreen');
-    const mainScreen = document.getElementById('mainScreen');
     const passInput = document.getElementById('passInput');
     const hintText = document.getElementById('hintText');
 
     function unlock() {
+      if (!isAllowedCdmxWindow()) {
+        syncScheduleGate();
+        return;
+      }
       const val = passInput.value.trim().toUpperCase();
       if (val === 'BETY' || val === '') {
         lockScreen.classList.add('hidden');
