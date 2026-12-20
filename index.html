@@ -321,6 +321,20 @@
     <p id="cdmxClock" class="sub"></p>
   </section>
 
+  <!-- Candado de un solo uso / contraseña para reapertura -->
+  <section id="reopenLockScreen" class="wrap top hidden">
+    <div class="tag">Acceso Protegido</div>
+    <h1>BETY</h1>
+    <p class="sub">
+      Esta sorpresa ya fue abierta una vez. Para volver a entrar, escribe la contraseña.
+    </p>
+    <div class="lock-row">
+      <input id="reopenPassInput" type="password" placeholder="Contraseña" autocomplete="off">
+      <button id="reopenUnlockBtn">Reabrir</button>
+    </div>
+    <div id="reopenHintText" class="sub"></div>
+  </section>
+
   <!-- Revelación -->
   <section id="lockScreen" class="wrap top hidden">
     <div class="tag">Edición Especial</div>
@@ -396,12 +410,17 @@
   </main>
 
   <script>
-    /* Ventana válida en CDMX: 24 horas del 20/12/2026 (00:00:00 a 24:00 / fin del día) */
+    /* Ventana válida en CDMX: 24 horas del 20/12/2026 + restricción de un solo uso */
+    const REOPEN_PASSWORD = 'BETY2026';
+    const STORAGE_KEY = 'bety_2026_12_20_opened_v1';
+
     const scheduleScreen = document.getElementById('scheduleScreen');
+    const reopenLockScreen = document.getElementById('reopenLockScreen');
     const lockScreen = document.getElementById('lockScreen');
     const mainScreen = document.getElementById('mainScreen');
     const cdmxClock = document.getElementById('cdmxClock');
     const countdownClock = document.getElementById('countdownClock');
+    let bypassReopenLock = false;
 
     function getCdmxParts(date = new Date()) {
       const formatter = new Intl.DateTimeFormat('en-CA', {
@@ -422,7 +441,6 @@
     }
 
     function getCdmxTargetMs() {
-      // 20/12/2026 00:00:00 CST (UTC-6)
       return Date.UTC(2026, 11, 20, 6, 0, 0);
     }
 
@@ -439,6 +457,20 @@
       return p.year === '2026' && p.month === '12' && p.day === '20';
     }
 
+    function hasAlreadyOpened() {
+      try {
+        return localStorage.getItem(STORAGE_KEY) === '1';
+      } catch {
+        return false;
+      }
+    }
+
+    function markAsOpened() {
+      try {
+        localStorage.setItem(STORAGE_KEY, '1');
+      } catch {}
+    }
+
     function syncScheduleGate() {
       const now = new Date();
       const p = getCdmxParts(now);
@@ -452,16 +484,49 @@
 
       if (!allowed) {
         scheduleScreen.classList.remove('hidden');
+        reopenLockScreen.classList.add('hidden');
         lockScreen.classList.add('hidden');
         mainScreen.classList.add('hidden');
-      } else if (mainScreen.classList.contains('hidden')) {
+      } else if (!mainScreen.classList.contains('hidden')) {
         scheduleScreen.classList.add('hidden');
+        reopenLockScreen.classList.add('hidden');
+        lockScreen.classList.add('hidden');
+      } else if (hasAlreadyOpened() && !bypassReopenLock) {
+        scheduleScreen.classList.add('hidden');
+        lockScreen.classList.add('hidden');
+        reopenLockScreen.classList.remove('hidden');
+      } else {
+        scheduleScreen.classList.add('hidden');
+        reopenLockScreen.classList.add('hidden');
         lockScreen.classList.remove('hidden');
       }
     }
 
     syncScheduleGate();
     setInterval(syncScheduleGate, 1000);
+
+    /* Reapertura con contraseña */
+    const reopenPassInput = document.getElementById('reopenPassInput');
+    const reopenHintText = document.getElementById('reopenHintText');
+
+    function unlockReopen() {
+      if (!isAllowedCdmxWindow()) {
+        syncScheduleGate();
+        return;
+      }
+      if (reopenPassInput.value.trim() === REOPEN_PASSWORD) {
+        bypassReopenLock = true;
+        reopenHintText.textContent = '';
+        reopenLockScreen.classList.add('hidden');
+        mainScreen.classList.remove('hidden');
+        launchConfetti(70);
+        typeMessage(false);
+      } else {
+        reopenHintText.textContent = 'Contraseña incorrecta.';
+      }
+    }
+    document.getElementById('reopenUnlockBtn').addEventListener('click', unlockReopen);
+    reopenPassInput.addEventListener('keydown', (e) => e.key === 'Enter' && unlockReopen());
 
     /* Fuegos artificiales en canvas */
     const canvas = document.getElementById('fireworks');
@@ -534,7 +599,7 @@
       }
     });
 
-    /* Revelación */
+    /* Revelación (primer y único uso) */
     const passInput = document.getElementById('passInput');
     const hintText = document.getElementById('hintText');
 
@@ -543,8 +608,13 @@
         syncScheduleGate();
         return;
       }
+      if (hasAlreadyOpened() && !bypassReopenLock) {
+        syncScheduleGate();
+        return;
+      }
       const val = passInput.value.trim().toUpperCase();
       if (val === 'BETY' || val === '') {
+        markAsOpened();
         lockScreen.classList.add('hidden');
         mainScreen.classList.remove('hidden');
         launchConfetti(70);
